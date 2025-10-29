@@ -123,10 +123,11 @@ void *_Cdecl farmalloc(unsigned long nbytes);
 #ifndef Z_SOLO
 #if defined(__MWERKS__) && __dest_os != __be_os && __dest_os != __win32_os
 #include <unix.h> /* for fdopen */
-#else
-#ifndef fdopen
-#define fdopen(fd, mode) NULL /* No fdopen() */
-#endif
+// #else
+// TODO: This breaks compilation on modern macOS systems
+// #ifndef fdopen
+// #define fdopen(fd, mode) NULL /* No fdopen() */
+// #endif
 #endif
 #endif
 #endif
